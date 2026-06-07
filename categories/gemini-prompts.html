@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Gemini Prompts 2026 -- PromptBlud</title>
+  <meta name="description" content="Prompts optimized for Gemini covering research, fact-checking, meetings, and Google Workspace."/>
+  <style>
+:root{
+  --bg:#0d0d0d;--bg2:#111;--surface:#161616;--surface2:#1e1e1e;
+  --border:#242424;--border2:#2e2e2e;
+  --text:#f0f0f0;--text2:#888;--text3:#444;
+  --gold:#c8a96e;--green:#3d9970;--red:#c0392b;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;font-size:14px;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.ad-top{background:var(--surface);border-bottom:1px solid var(--border);text-align:center;padding:6px;font-size:11px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:52px;border-bottom:1px solid var(--border);background:rgba(13,13,13,0.96);backdrop-filter:blur(16px);position:sticky;top:0;z-index:100;}
+.nav-logo{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--text);text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:2px;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:4px;transition:all 0.15s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--surface2);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.btn{font-size:12px;font-weight:500;padding:6px 14px;border-radius:4px;cursor:pointer;text-decoration:none;font-family:inherit;transition:all 0.15s;letter-spacing:0.01em;}
+.btn-outline{background:none;border:1px solid var(--border2);color:var(--text2);}
+.btn-outline:hover{border-color:var(--text2);color:var(--text);}
+.btn-solid{background:var(--text);border:1px solid var(--text);color:#000;}
+.btn-solid:hover{background:#ddd;}
+.btn-gold{background:var(--gold);border:1px solid var(--gold);color:#000;}
+.btn-gold:hover{opacity:0.85;}
+
+.breadcrumb{padding:14px 32px;font-size:11px;color:var(--text3);border-bottom:1px solid var(--border);letter-spacing:0.02em;}
+.breadcrumb a{color:var(--text3);text-decoration:none;}.breadcrumb a:hover{color:var(--gold);}.breadcrumb span{margin:0 6px;color:var(--text3);}
+
+.ad-zone{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;padding:10px;font-size:10px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;}
+
+.section{padding:40px 32px;}
+.section-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.cat-tabs{display:flex;gap:4px;flex-wrap:wrap;}
+.cat-tab{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;text-decoration:none;border:1px solid var(--border);color:var(--text2);transition:all 0.15s;background:none;}
+.cat-tab:hover,.cat-tab.active{background:var(--surface2);border-color:var(--border2);color:var(--text);}
+
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border);}
+.prompt-card{background:var(--bg);padding:20px;transition:background 0.12s;position:relative;}
+.prompt-card:hover{background:var(--surface);}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.card-tool{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:5px;}
+.tool-dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
+.dot-ChatGPT{background:#10b981;}.dot-Claude{background:#8b5cf6;}.dot-Midjourney{background:#e74c3c;}.dot-Gemini{background:#f39c12;}
+.card-cat{font-size:10px;color:var(--text3);}
+.card-title{font-size:13px;font-weight:600;line-height:1.4;margin-bottom:10px;color:var(--text);}
+.card-preview{font-size:11px;color:var(--text3);line-height:1.65;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-family:'Courier New',Courier,monospace;}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.card-tags{display:flex;gap:4px;flex-wrap:wrap;min-width:0;}
+.ctag{font-size:10px;color:var(--text3);background:var(--surface2);padding:2px 6px;border-radius:2px;white-space:nowrap;}
+.card-credit{font-size:10px;color:var(--text3);white-space:nowrap;}
+.copy-btn{font-size:11px;font-weight:500;padding:5px 12px;border-radius:3px;border:1px solid var(--border2);background:none;color:var(--text2);cursor:pointer;font-family:inherit;transition:all 0.12s;white-space:nowrap;flex-shrink:0;}
+.copy-btn:hover{background:var(--gold);border-color:var(--gold);color:#000;}
+.copy-btn.copied{background:var(--green);border-color:var(--green);color:#fff;}
+
+.hot-list{display:flex;flex-direction:column;}
+.hot-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text);transition:color 0.12s;}
+.hot-item:last-child{border-bottom:none;}
+.hot-item:hover{color:var(--gold);}
+.hot-num{font-size:11px;font-weight:600;color:var(--text3);width:18px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+.hot-info{flex:1;min-width:0;}
+.hot-title{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hot-tool{font-size:10px;color:var(--text3);margin-top:2px;letter-spacing:0.04em;text-transform:uppercase;}
+.hot-arrow{font-size:10px;color:var(--text3);flex-shrink:0;}
+
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);}
+.pack-card{background:var(--bg);padding:24px;transition:background 0.12s;}
+.pack-card:hover{background:var(--surface);}
+.pack-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.pack-title{font-size:15px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px;line-height:1.3;}
+.pack-desc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px;}
+.pack-meta{font-size:10px;color:var(--text3);letter-spacing:0.02em;}
+
+.submit-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.submit-inner{display:grid;grid-template-columns:1fr 1fr;}
+.submit-left{padding:40px 32px;border-right:1px solid var(--border);position:relative;}
+.submit-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.submit-left h2{font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin-bottom:14px;}
+.submit-left h2 span{color:var(--gold);}
+.submit-left p{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:24px;}
+.perk-list{display:flex;flex-direction:column;gap:8px;}
+.perk{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text2);line-height:1.5;}
+.perk::before{content:'--';color:var(--gold);flex-shrink:0;font-weight:600;}
+.submit-right{padding:40px 32px;}
+.form-row{margin-bottom:14px;}
+.form-label{display:block;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:5px;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:9px 11px;color:var(--text);font-family:inherit;font-size:12px;outline:none;transition:border-color 0.15s;appearance:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text3);}
+.form-textarea{min-height:120px;resize:vertical;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:1.65;}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form-hint{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4;}
+.form-note{font-size:10px;color:var(--text3);margin-top:10px;line-height:1.5;}
+.submit-success{display:none;text-align:center;padding:60px 20px;}
+.submit-success.show{display:block;}
+.submit-success h3{font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:700;margin-bottom:10px;}
+.submit-success p{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:20px;}
+
+.newsletter-bar{padding:36px 32px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.newsletter-text h3{font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:700;letter-spacing:-0.01em;margin-bottom:4px;}
+.newsletter-text p{font-size:12px;color:var(--text2);}
+.newsletter-form{display:flex;gap:6px;flex-shrink:0;}
+.newsletter-form input{background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:8px 14px;color:var(--text);font-family:inherit;font-size:12px;outline:none;width:200px;}
+.newsletter-form input:focus{border-color:var(--gold);}
+.newsletter-form button{background:var(--gold);border:none;border-radius:3px;padding:8px 16px;color:#000;font-family:inherit;font-weight:600;font-size:12px;cursor:pointer;}
+
+footer{padding:32px;border-top:1px solid var(--border);}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:28px;}
+.footer-brand p{font-size:12px;color:var(--text3);line-height:1.7;margin-top:8px;}
+.footer-col h4{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:7px;}
+.footer-col a{font-size:12px;color:var(--text2);text-decoration:none;transition:color 0.12s;}
+.footer-col a:hover{color:var(--text);}
+.footer-bottom{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);border-top:1px solid var(--border);padding-top:18px;}
+
+.page-hero{padding:48px 32px 32px;border-bottom:1px solid var(--border);}
+.page-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.page-hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-0.02em;line-height:1.05;text-transform:uppercase;margin-bottom:12px;}
+.page-hero h1 em{font-style:italic;color:var(--gold);}
+.page-hero p{font-size:13px;color:var(--text2);max-width:560px;line-height:1.7;}
+
+.page-layout{display:grid;grid-template-columns:1fr 220px;border-top:1px solid var(--border);}
+.main-col{border-right:1px solid var(--border);}
+.prompts-section{padding:28px 32px;}
+.cat-sidebar{padding:24px;display:flex;flex-direction:column;gap:20px;}
+.sidebar-section h4{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.sidebar-link{display:block;padding:7px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text2);font-size:12px;transition:color 0.12s;}
+.sidebar-link:last-child{border-bottom:none;}
+.sidebar-link:hover{color:var(--gold);}
+.sidebar-ad{border:1px dashed var(--border2);border-radius:2px;min-height:200px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;}
+.sidebar-nl{display:flex;flex-direction:column;gap:8px;}
+.sidebar-nl p{font-size:11px;color:var(--text3);line-height:1.5;}
+.sidebar-nl input{background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:7px 10px;color:var(--text);font-family:inherit;font-size:11px;outline:none;width:100%;}
+.sidebar-nl button{background:var(--gold);border:none;border-radius:3px;padding:7px;color:#000;font-family:inherit;font-weight:600;cursor:pointer;font-size:11px;width:100%;}
+
+.submit-layout{display:grid;grid-template-columns:1fr 280px;border-top:1px solid var(--border);}
+.submit-form-col{padding:40px 32px;border-right:1px solid var(--border);}
+.submit-aside{padding:28px 24px;display:flex;flex-direction:column;gap:24px;}
+.submit-aside h4{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.rule{display:flex;gap:8px;font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:8px;}
+.rule-yes{color:var(--green);}
+.rule-no{color:var(--red);}
+
+.hero-section{padding:72px 32px 56px;text-align:center;border-bottom:1px solid var(--border);position:relative;}
+.hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(200,169,110,0.05),transparent 60%);pointer-events:none;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';height:1px;background:var(--border2);width:32px;}
+.hero-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(40px,7vw,80px);font-weight:700;line-height:0.92;letter-spacing:-0.03em;text-transform:uppercase;margin-bottom:18px;}
+.hero-h1 .line1{display:block;color:var(--text);}
+.hero-h1 .line2{display:block;color:var(--gold);}
+.hero-sub{font-size:14px;color:var(--text2);max-width:460px;margin:0 auto 32px;line-height:1.7;}
+.search-wrap{max-width:500px;margin:0 auto;}
+.search-box{display:flex;background:var(--surface);border:1px solid var(--border2);border-radius:4px;overflow:hidden;transition:border-color 0.15s;}
+.search-box:focus-within{border-color:var(--gold);}
+.search-box input{flex:1;background:none;border:none;outline:none;padding:11px 16px;color:var(--text);font-family:inherit;font-size:13px;}
+.search-box input::placeholder{color:var(--text3);}
+.search-box button{background:var(--gold);border:none;padding:10px 18px;color:#000;font-family:inherit;font-weight:600;font-size:12px;cursor:pointer;margin:4px;border-radius:2px;}
+.search-suggestions{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.search-sug{background:none;border:1px solid var(--border);color:var(--text3);padding:3px 10px;border-radius:20px;font-size:11px;cursor:pointer;transition:all 0.12s;text-decoration:none;font-family:inherit;}
+.search-sug:hover{border-color:var(--gold);color:var(--gold);}
+.stats-row{display:flex;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stat-cell{flex:1;padding:18px 32px;border-right:1px solid var(--border);}
+.stat-cell:last-child{border-right:none;}
+.stat-n{font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-0.02em;}
+.stat-l{font-size:10px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:960px){.page-layout{grid-template-columns:1fr;}.cat-sidebar{display:none;}.submit-wrap .submit-inner{grid-template-columns:1fr;}.submit-left{border-right:none;border-bottom:1px solid var(--border);}.footer-top{grid-template-columns:1fr 1fr;}.submit-layout{grid-template-columns:1fr;}.submit-aside{display:none;}}
+@media(max-width:640px){nav{padding:0 16px;}.hero-section{padding:48px 16px;}.section{padding:28px 16px;}.prompts-section{padding:20px 16px;}.nav-links{display:none;}.prompt-grid{grid-template-columns:1fr;}.pack-grid{grid-template-columns:1fr;}.newsletter-bar{flex-direction:column;text-align:center;}.footer-top{grid-template-columns:1fr;}.submit-form-col,.submit-left,.submit-right{padding:28px 16px;}}
+</style>
+</head>
+<body>
+<div class="ad-top">Advertisement</div>
+<nav>
+  <a class="nav-logo" href="../index.html">Prompt<span>Blud</span></a>
+  <div class="nav-links">
+    <a href="chatgpt-prompts.html" >ChatGPT</a>
+    <a href="claude-prompts.html" >Claude</a>
+    <a href="midjourney-prompts.html" >Midjourney</a>
+    <a href="business-prompts.html" >Business</a>
+    <a href="writing-prompts.html" >Writing</a>
+    <a href="coding-prompts.html" >Coding</a>
+    <a href="study-prompts.html" >Study</a>
+    <a href="gemini-prompts.html" class='active'>Gemini</a>
+  </div>
+  <div class="nav-right">
+    <a href="../submit/index.html" class="btn btn-outline">Submit Prompt</a>
+    <a href="#newsletter" class="btn btn-gold">Weekly Drops</a>
+  </div>
+</nav>
+<div class="breadcrumb"><a href="../index.html">Home</a><span>/</span>Gemini Prompts</div>
+<div class="page-hero">
+  <div class="page-eyebrow">Google Gemini prompts with search integration</div>
+  <h1><em>GEMINI</em> PROMPTS</h1>
+  <p>Prompts optimized for Gemini covering research, fact-checking, meetings, and Google Workspace.</p>
+</div>
+<div class="ad-zone">Advertisement</div>
+<div class="page-layout">
+  <div class="main-col">
+    <div class="prompts-section">
+      <div class="section-label">10 prompts</div>
+      <div class="prompt-grid">
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-Gemini"></span>Gemini</span>
+    <span class="card-cat">Research</span>
+  </div>
+  <div class="card-title">Research Any Topic with Citations</div>
+  <div class="card-preview">Research the topic of [topic] and provide a comprehensive briefing. Include: a current overview of the state of this topic, the most significant developments in the last six months, key data points and statistics with sources, the range of expert opinion on this, and three highly credible sources I should read. Prioritize accuracy over completeness.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Research</span><span class="ctag">Facts</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Research the topic of [topic] and provide a comprehensive briefing. Include: a current overview of the state of this topic, the most significant developments in the last six months, key data points and statistics with sources, the range of expert opinion on this, and three highly credible sources I should read. Prioritize accuracy over completeness.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-Gemini"></span>Gemini</span>
+    <span class="card-cat">Google Workspace</span>
+  </div>
+  <div class="card-title">Summarize a Google Doc</div>
+  <div class="card-preview">Summarize the following document from Google Docs: [paste content]. Provide: the central argument or purpose in one sentence, the five most important points, what the author wants the reader to do or believe, and three specific questions the document leaves unanswered. Keep the summary under 200 words.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Docs</span><span class="ctag">Productivity</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Summarize the following document from Google Docs: [paste content]. Provide: the central argument or purpose in one sentence, the five most important points, what the author wants the reader to do or believe, and three specific questions the document leaves unanswered. Keep the summary under 200 words.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-Gemini"></span>Gemini</span>
+    <span class="card-cat">News</span>
+  </div>
+  <div class="card-title">Current Events Briefing</div>
+  <div class="card-preview">Give me a current briefing on [topic or industry]. Include: the three most significant recent developments, the overall direction or trend, any major disagreements between credible sources, what leading experts are currently saying, and what I should watch for in the next 30 to 90 days. Ground your answer in current information.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">News</span><span class="ctag">Research</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Give me a current briefing on [topic or industry]. Include: the three most significant recent developments, the overall direction or trend, any major disagreements between credible sources, what leading experts are currently saying, and what I should watch for in the next 30 to 90 days. Ground your answer in current information.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-Gemini"></span>Gemini</span>
+    <span class="card-cat">Meetings</span>
+  </div>
+  <div class="card-title">Meeting Transcript Summary</div>
+  <div class="card-preview">Summarize this meeting transcript: [paste transcript]. Extract: 1) All decisions made with who made them, 2) Every action item with the owner and deadline, 3) The three main topics discussed, 4) Any unresolved issues requiring follow-up, 5) A three-sentence executive summary suitable for people who were not in the meeting.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Meetings</span><span class="ctag">Productivity</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Summarize this meeting transcript: [paste transcript]. Extract: 1) All decisions made with who made them, 2) Every action item with the owner and deadline, 3) The three main topics discussed, 4) Any unresolved issues requiring follow-up, 5) A three-sentence executive summary suitable for people who were not in the meeting.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-Gemini"></span>Gemini</span>
+    <span class="card-cat">Fact Checking</span>
+  </div>
+  <div class="card-title">Fact-Check These Claims</div>
+  <div class="card-preview">Fact-check each of the following claims and rate them as accurate, partially accurate, or inaccurate: [list your claims]. For each one: state the rating, explain what the evidence shows, identify the strongest counterevidence if any, and recommend one credible source where I can verify this myself. Be rigorous and cite your reasoning.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Fact Check</span><span class="ctag">Accuracy</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Fact-check each of the following claims and rate them as accurate, partially accurate, or inaccurate: [list your claims]. For each one: state the rating, explain what the evidence shows, identify the strongest counterevidence if any, and recommend one credible source where I can verify this myself. Be rigorous and cite your reasoning.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-Gemini"></span>Gemini</span>
+    <span class="card-cat">Presentation</span>
+  </div>
+  <div class="card-title">Build a Presentation Outline</div>
+  <div class="card-preview">Create a detailed outline for a presentation on [topic] for [audience type]. The presentation should be [X minutes] long. Provide: a slide-by-slide structure with titles and three to four key points per slide, suggested data visualizations or examples for each section, speaker notes for the three most important slides, and an opening that hooks the audience in the first 30 seconds.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Slides</span><span class="ctag">Presentation</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Create a detailed outline for a presentation on [topic] for [audience type]. The presentation should be [X minutes] long. Provide: a slide-by-slide structure with titles and three to four key points per slide, suggested data visualizations or examples for each section, speaker notes for the three most important slides, and an opening that hooks the audience in the first 30 seconds.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-Gemini"></span>Gemini</span>
+    <span class="card-cat">Competitive Intelligence</span>
+  </div>
+  <div class="card-title">Competitor Analysis</div>
+  <div class="card-preview">Research and analyze the competitive landscape for [product or market]. For each of the top five competitors provide: their core value proposition, their primary target customer, their pricing model if available, their apparent strengths and weaknesses, and how they position against each other. Conclude with the gaps in the market that none of them are currently filling well.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Research</span><span class="ctag">Strategy</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Research and analyze the competitive landscape for [product or market]. For each of the top five competitors provide: their core value proposition, their primary target customer, their pricing model if available, their apparent strengths and weaknesses, and how they position against each other. Conclude with the gaps in the market that none of them are currently filling well.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-Gemini"></span>Gemini</span>
+    <span class="card-cat">Email</span>
+  </div>
+  <div class="card-title">Summarize Email Thread</div>
+  <div class="card-preview">Summarize this email thread: [paste thread]. Tell me: 1) What the original issue or request was, 2) The current status or decision as of the latest message, 3) Any outstanding action items and who owns them, 4) Any tension or unresolved disagreement between parties, 5) What the next step should be.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Email</span><span class="ctag">Productivity</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Summarize this email thread: [paste thread]. Tell me: 1) What the original issue or request was, 2) The current status or decision as of the latest message, 3) Any outstanding action items and who owns them, 4) Any tension or unresolved disagreement between parties, 5) What the next step should be.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-Gemini"></span>Gemini</span>
+    <span class="card-cat">Research</span>
+  </div>
+  <div class="card-title">Literature Review Summary</div>
+  <div class="card-preview">Conduct a literature review summary on [topic]. Provide: the dominant theories or frameworks that experts agree on, the major areas of debate or disagreement, gaps in current research that represent open questions, three to five landmark papers or sources I should read, and a plain-language synthesis of what the research currently tells us about this topic.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Research</span><span class="ctag">Academic</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Conduct a literature review summary on [topic]. Provide: the dominant theories or frameworks that experts agree on, the major areas of debate or disagreement, gaps in current research that represent open questions, three to five landmark papers or sources I should read, and a plain-language synthesis of what the research currently tells us about this topic.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-Gemini"></span>Gemini</span>
+    <span class="card-cat">Data</span>
+  </div>
+  <div class="card-title">Interpret Data or Statistics</div>
+  <div class="card-preview">Interpret the following data or statistics: [paste your data]. Tell me: 1) What the headline finding is in plain language, 2) What the data does and does not prove, 3) What context is needed to interpret these numbers correctly, 4) What further data would strengthen or challenge this interpretation, 5) How I should communicate this finding to a non-technical audience.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Data</span><span class="ctag">Analysis</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Interpret the following data or statistics: [paste your data]. Tell me: 1) What the headline finding is in plain language, 2) What the data does and does not prove, 3) What context is needed to interpret these numbers correctly, 4) What further data would strengthen or challenge this interpretation, 5) How I should communicate this finding to a non-technical audience.")">Copy</button>
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+  <aside class="cat-sidebar">
+<div class="sidebar-section">
+  <h4>By Tool</h4>
+  <a href="chatgpt-prompts.html" class="sidebar-link">ChatGPT</a>
+  <a href="claude-prompts.html" class="sidebar-link">Claude</a>
+  <a href="midjourney-prompts.html" class="sidebar-link">Midjourney</a>
+  <a href="gemini-prompts.html" class="sidebar-link">Gemini</a>
+</div>
+<div class="sidebar-section">
+  <h4>By Use Case</h4>
+  <a href="business-prompts.html" class="sidebar-link">Business</a>
+  <a href="writing-prompts.html" class="sidebar-link">Writing</a>
+  <a href="coding-prompts.html" class="sidebar-link">Coding</a>
+  <a href="study-prompts.html" class="sidebar-link">Study</a>
+</div>
+<div class="sidebar-ad">AD 300x250</div>
+<div class="sidebar-nl">
+  <h4>Weekly Drops</h4>
+  <p>New prompts every week. No spam.</p>
+  <input type="email" placeholder="your@email.com" />
+  <button>Subscribe</button>
+</div>
+  </aside>
+</div>
+<div class="newsletter-bar" id="newsletter">
+  <div class="newsletter-text">
+    <h3>Get Weekly Prompt Drops</h3>
+    <p>New prompts every week. No spam, no fluff.</p>
+  </div>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com" />
+    <button>Subscribe</button>
+  </div>
+</div>
+<div class="ad-zone">Advertisement</div>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="nav-logo" href="../index.html">Prompt<span style="color:var(--gold)">Blud</span></a>
+      <p>A community-built library of tested AI prompts. Free forever.</p>
+    </div>
+    <div class="footer-col"><h4>By Tool</h4><ul>
+      <li><a href="chatgpt-prompts.html">ChatGPT</a></li>
+      <li><a href="claude-prompts.html">Claude</a></li>
+      <li><a href="midjourney-prompts.html">Midjourney</a></li>
+      <li><a href="gemini-prompts.html">Gemini</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>By Use Case</h4><ul>
+      <li><a href="business-prompts.html">Business</a></li>
+      <li><a href="writing-prompts.html">Writing</a></li>
+      <li><a href="coding-prompts.html">Coding</a></li>
+      <li><a href="study-prompts.html">Study</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Site</h4><ul>
+      <li><a href="../submit/index.html">Submit a Prompt</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>2026 PromptBlud. All rights reserved.</span>
+    <span>Built by the community.</span>
+  </div>
+</footer>
+<script>
+function copyPrompt(btn, text) {
+  navigator.clipboard.writeText(text).then(function() {
+    var orig = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    var orig = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>

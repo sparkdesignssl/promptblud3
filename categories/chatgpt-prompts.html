@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>ChatGPT Prompts 2026 -- PromptBlud</title>
+  <meta name="description" content="Tested prompts for ChatGPT covering email, business, marketing, research, and more."/>
+  <style>
+:root{
+  --bg:#0d0d0d;--bg2:#111;--surface:#161616;--surface2:#1e1e1e;
+  --border:#242424;--border2:#2e2e2e;
+  --text:#f0f0f0;--text2:#888;--text3:#444;
+  --gold:#c8a96e;--green:#3d9970;--red:#c0392b;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;font-size:14px;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.ad-top{background:var(--surface);border-bottom:1px solid var(--border);text-align:center;padding:6px;font-size:11px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:52px;border-bottom:1px solid var(--border);background:rgba(13,13,13,0.96);backdrop-filter:blur(16px);position:sticky;top:0;z-index:100;}
+.nav-logo{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--text);text-decoration:none;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:2px;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:4px;transition:all 0.15s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--surface2);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.btn{font-size:12px;font-weight:500;padding:6px 14px;border-radius:4px;cursor:pointer;text-decoration:none;font-family:inherit;transition:all 0.15s;letter-spacing:0.01em;}
+.btn-outline{background:none;border:1px solid var(--border2);color:var(--text2);}
+.btn-outline:hover{border-color:var(--text2);color:var(--text);}
+.btn-solid{background:var(--text);border:1px solid var(--text);color:#000;}
+.btn-solid:hover{background:#ddd;}
+.btn-gold{background:var(--gold);border:1px solid var(--gold);color:#000;}
+.btn-gold:hover{opacity:0.85;}
+
+.breadcrumb{padding:14px 32px;font-size:11px;color:var(--text3);border-bottom:1px solid var(--border);letter-spacing:0.02em;}
+.breadcrumb a{color:var(--text3);text-decoration:none;}.breadcrumb a:hover{color:var(--gold);}.breadcrumb span{margin:0 6px;color:var(--text3);}
+
+.ad-zone{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;padding:10px;font-size:10px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;}
+
+.section{padding:40px 32px;}
+.section-label{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.cat-tabs{display:flex;gap:4px;flex-wrap:wrap;}
+.cat-tab{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;text-decoration:none;border:1px solid var(--border);color:var(--text2);transition:all 0.15s;background:none;}
+.cat-tab:hover,.cat-tab.active{background:var(--surface2);border-color:var(--border2);color:var(--text);}
+
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border);}
+.prompt-card{background:var(--bg);padding:20px;transition:background 0.12s;position:relative;}
+.prompt-card:hover{background:var(--surface);}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.card-tool{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:5px;}
+.tool-dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
+.dot-ChatGPT{background:#10b981;}.dot-Claude{background:#8b5cf6;}.dot-Midjourney{background:#e74c3c;}.dot-Gemini{background:#f39c12;}
+.card-cat{font-size:10px;color:var(--text3);}
+.card-title{font-size:13px;font-weight:600;line-height:1.4;margin-bottom:10px;color:var(--text);}
+.card-preview{font-size:11px;color:var(--text3);line-height:1.65;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-family:'Courier New',Courier,monospace;}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.card-tags{display:flex;gap:4px;flex-wrap:wrap;min-width:0;}
+.ctag{font-size:10px;color:var(--text3);background:var(--surface2);padding:2px 6px;border-radius:2px;white-space:nowrap;}
+.card-credit{font-size:10px;color:var(--text3);white-space:nowrap;}
+.copy-btn{font-size:11px;font-weight:500;padding:5px 12px;border-radius:3px;border:1px solid var(--border2);background:none;color:var(--text2);cursor:pointer;font-family:inherit;transition:all 0.12s;white-space:nowrap;flex-shrink:0;}
+.copy-btn:hover{background:var(--gold);border-color:var(--gold);color:#000;}
+.copy-btn.copied{background:var(--green);border-color:var(--green);color:#fff;}
+
+.hot-list{display:flex;flex-direction:column;}
+.hot-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text);transition:color 0.12s;}
+.hot-item:last-child{border-bottom:none;}
+.hot-item:hover{color:var(--gold);}
+.hot-num{font-size:11px;font-weight:600;color:var(--text3);width:18px;flex-shrink:0;font-variant-numeric:tabular-nums;}
+.hot-info{flex:1;min-width:0;}
+.hot-title{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hot-tool{font-size:10px;color:var(--text3);margin-top:2px;letter-spacing:0.04em;text-transform:uppercase;}
+.hot-arrow{font-size:10px;color:var(--text3);flex-shrink:0;}
+
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);}
+.pack-card{background:var(--bg);padding:24px;transition:background 0.12s;}
+.pack-card:hover{background:var(--surface);}
+.pack-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.pack-title{font-size:15px;font-weight:600;letter-spacing:-0.01em;margin-bottom:8px;line-height:1.3;}
+.pack-desc{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px;}
+.pack-meta{font-size:10px;color:var(--text3);letter-spacing:0.02em;}
+
+.submit-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.submit-inner{display:grid;grid-template-columns:1fr 1fr;}
+.submit-left{padding:40px 32px;border-right:1px solid var(--border);position:relative;}
+.submit-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.submit-left h2{font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin-bottom:14px;}
+.submit-left h2 span{color:var(--gold);}
+.submit-left p{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:24px;}
+.perk-list{display:flex;flex-direction:column;gap:8px;}
+.perk{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text2);line-height:1.5;}
+.perk::before{content:'--';color:var(--gold);flex-shrink:0;font-weight:600;}
+.submit-right{padding:40px 32px;}
+.form-row{margin-bottom:14px;}
+.form-label{display:block;font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:5px;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:9px 11px;color:var(--text);font-family:inherit;font-size:12px;outline:none;transition:border-color 0.15s;appearance:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text3);}
+.form-textarea{min-height:120px;resize:vertical;font-family:'Courier New',Courier,monospace;font-size:11px;line-height:1.65;}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form-hint{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4;}
+.form-note{font-size:10px;color:var(--text3);margin-top:10px;line-height:1.5;}
+.submit-success{display:none;text-align:center;padding:60px 20px;}
+.submit-success.show{display:block;}
+.submit-success h3{font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:700;margin-bottom:10px;}
+.submit-success p{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:20px;}
+
+.newsletter-bar{padding:36px 32px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.newsletter-text h3{font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:700;letter-spacing:-0.01em;margin-bottom:4px;}
+.newsletter-text p{font-size:12px;color:var(--text2);}
+.newsletter-form{display:flex;gap:6px;flex-shrink:0;}
+.newsletter-form input{background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:8px 14px;color:var(--text);font-family:inherit;font-size:12px;outline:none;width:200px;}
+.newsletter-form input:focus{border-color:var(--gold);}
+.newsletter-form button{background:var(--gold);border:none;border-radius:3px;padding:8px 16px;color:#000;font-family:inherit;font-weight:600;font-size:12px;cursor:pointer;}
+
+footer{padding:32px;border-top:1px solid var(--border);}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:28px;}
+.footer-brand p{font-size:12px;color:var(--text3);line-height:1.7;margin-top:8px;}
+.footer-col h4{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:7px;}
+.footer-col a{font-size:12px;color:var(--text2);text-decoration:none;transition:color 0.12s;}
+.footer-col a:hover{color:var(--text);}
+.footer-bottom{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);border-top:1px solid var(--border);padding-top:18px;}
+
+.page-hero{padding:48px 32px 32px;border-bottom:1px solid var(--border);}
+.page-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.page-hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-0.02em;line-height:1.05;text-transform:uppercase;margin-bottom:12px;}
+.page-hero h1 em{font-style:italic;color:var(--gold);}
+.page-hero p{font-size:13px;color:var(--text2);max-width:560px;line-height:1.7;}
+
+.page-layout{display:grid;grid-template-columns:1fr 220px;border-top:1px solid var(--border);}
+.main-col{border-right:1px solid var(--border);}
+.prompts-section{padding:28px 32px;}
+.cat-sidebar{padding:24px;display:flex;flex-direction:column;gap:20px;}
+.sidebar-section h4{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.sidebar-link{display:block;padding:7px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text2);font-size:12px;transition:color 0.12s;}
+.sidebar-link:last-child{border-bottom:none;}
+.sidebar-link:hover{color:var(--gold);}
+.sidebar-ad{border:1px dashed var(--border2);border-radius:2px;min-height:200px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;}
+.sidebar-nl{display:flex;flex-direction:column;gap:8px;}
+.sidebar-nl p{font-size:11px;color:var(--text3);line-height:1.5;}
+.sidebar-nl input{background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:7px 10px;color:var(--text);font-family:inherit;font-size:11px;outline:none;width:100%;}
+.sidebar-nl button{background:var(--gold);border:none;border-radius:3px;padding:7px;color:#000;font-family:inherit;font-weight:600;cursor:pointer;font-size:11px;width:100%;}
+
+.submit-layout{display:grid;grid-template-columns:1fr 280px;border-top:1px solid var(--border);}
+.submit-form-col{padding:40px 32px;border-right:1px solid var(--border);}
+.submit-aside{padding:28px 24px;display:flex;flex-direction:column;gap:24px;}
+.submit-aside h4{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.rule{display:flex;gap:8px;font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:8px;}
+.rule-yes{color:var(--green);}
+.rule-no{color:var(--red);}
+
+.hero-section{padding:72px 32px 56px;text-align:center;border-bottom:1px solid var(--border);position:relative;}
+.hero-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(200,169,110,0.05),transparent 60%);pointer-events:none;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';height:1px;background:var(--border2);width:32px;}
+.hero-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(40px,7vw,80px);font-weight:700;line-height:0.92;letter-spacing:-0.03em;text-transform:uppercase;margin-bottom:18px;}
+.hero-h1 .line1{display:block;color:var(--text);}
+.hero-h1 .line2{display:block;color:var(--gold);}
+.hero-sub{font-size:14px;color:var(--text2);max-width:460px;margin:0 auto 32px;line-height:1.7;}
+.search-wrap{max-width:500px;margin:0 auto;}
+.search-box{display:flex;background:var(--surface);border:1px solid var(--border2);border-radius:4px;overflow:hidden;transition:border-color 0.15s;}
+.search-box:focus-within{border-color:var(--gold);}
+.search-box input{flex:1;background:none;border:none;outline:none;padding:11px 16px;color:var(--text);font-family:inherit;font-size:13px;}
+.search-box input::placeholder{color:var(--text3);}
+.search-box button{background:var(--gold);border:none;padding:10px 18px;color:#000;font-family:inherit;font-weight:600;font-size:12px;cursor:pointer;margin:4px;border-radius:2px;}
+.search-suggestions{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.search-sug{background:none;border:1px solid var(--border);color:var(--text3);padding:3px 10px;border-radius:20px;font-size:11px;cursor:pointer;transition:all 0.12s;text-decoration:none;font-family:inherit;}
+.search-sug:hover{border-color:var(--gold);color:var(--gold);}
+.stats-row{display:flex;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stat-cell{flex:1;padding:18px 32px;border-right:1px solid var(--border);}
+.stat-cell:last-child{border-right:none;}
+.stat-n{font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-0.02em;}
+.stat-l{font-size:10px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:960px){.page-layout{grid-template-columns:1fr;}.cat-sidebar{display:none;}.submit-wrap .submit-inner{grid-template-columns:1fr;}.submit-left{border-right:none;border-bottom:1px solid var(--border);}.footer-top{grid-template-columns:1fr 1fr;}.submit-layout{grid-template-columns:1fr;}.submit-aside{display:none;}}
+@media(max-width:640px){nav{padding:0 16px;}.hero-section{padding:48px 16px;}.section{padding:28px 16px;}.prompts-section{padding:20px 16px;}.nav-links{display:none;}.prompt-grid{grid-template-columns:1fr;}.pack-grid{grid-template-columns:1fr;}.newsletter-bar{flex-direction:column;text-align:center;}.footer-top{grid-template-columns:1fr;}.submit-form-col,.submit-left,.submit-right{padding:28px 16px;}}
+</style>
+</head>
+<body>
+<div class="ad-top">Advertisement</div>
+<nav>
+  <a class="nav-logo" href="../index.html">Prompt<span>Blud</span></a>
+  <div class="nav-links">
+    <a href="chatgpt-prompts.html" class='active'>ChatGPT</a>
+    <a href="claude-prompts.html" >Claude</a>
+    <a href="midjourney-prompts.html" >Midjourney</a>
+    <a href="business-prompts.html" >Business</a>
+    <a href="writing-prompts.html" >Writing</a>
+    <a href="coding-prompts.html" >Coding</a>
+    <a href="study-prompts.html" >Study</a>
+    <a href="gemini-prompts.html" >Gemini</a>
+  </div>
+  <div class="nav-right">
+    <a href="../submit/index.html" class="btn btn-outline">Submit Prompt</a>
+    <a href="#newsletter" class="btn btn-gold">Weekly Drops</a>
+  </div>
+</nav>
+<div class="breadcrumb"><a href="../index.html">Home</a><span>/</span>ChatGPT Prompts</div>
+<div class="page-hero">
+  <div class="page-eyebrow">ChatGPT prompts tested and curated</div>
+  <h1><em>CHATGPT</em> PROMPTS</h1>
+  <p>Tested prompts for ChatGPT covering email, business, marketing, research, and more.</p>
+</div>
+<div class="ad-zone">Advertisement</div>
+<div class="page-layout">
+  <div class="main-col">
+    <div class="prompts-section">
+      <div class="section-label">15 prompts</div>
+      <div class="prompt-grid">
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Email</span>
+  </div>
+  <div class="card-title">Cold Email That Gets Replies</div>
+  <div class="card-preview">Write a cold email to [name] at [company]. They are a [job title] in the [industry] industry. My product is [product description] and the key benefit for them is [specific benefit]. Requirements: under 150 words, conversational tone, zero buzzwords, subject line that creates curiosity without clickbait, end with a specific low-friction CTA such as a 15-minute call.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Email</span><span class="ctag">Sales</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Write a cold email to [name] at [company]. They are a [job title] in the [industry] industry. My product is [product description] and the key benefit for them is [specific benefit]. Requirements: under 150 words, conversational tone, zero buzzwords, subject line that creates curiosity without clickbait, end with a specific low-friction CTA such as a 15-minute call.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Business</span>
+  </div>
+  <div class="card-title">Roast My Business Idea</div>
+  <div class="card-preview">Act as a brutally honest startup investor who has seen thousands of pitches fail. Analyze my business idea: [describe your idea]. Give me: 1) The 3 biggest structural flaws, 2) The most likely reason it fails within 12 months, 3) What a smarter version of this idea looks like, 4) The single question I have not asked that will determine everything. Be direct. Do not soften the feedback.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Startup</span><span class="ctag">Strategy</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Act as a brutally honest startup investor who has seen thousands of pitches fail. Analyze my business idea: [describe your idea]. Give me: 1) The 3 biggest structural flaws, 2) The most likely reason it fails within 12 months, 3) What a smarter version of this idea looks like, 4) The single question I have not asked that will determine everything. Be direct. Do not soften the feedback.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Social Media</span>
+  </div>
+  <div class="card-title">Viral Twitter Thread</div>
+  <div class="card-preview">Write a Twitter thread about [topic] optimized for engagement. Structure: Tweet 1 is a bold hook under 280 characters, no question as the opener. Tweets 2 through 8 each deliver one specific insight, tip, or fact with concrete examples. Tweet 9 summarizes the key takeaway. Tweet 10 is a follow CTA. Use numbers and line breaks. No filler words.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Twitter</span><span class="ctag">Content</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Write a Twitter thread about [topic] optimized for engagement. Structure: Tweet 1 is a bold hook under 280 characters, no question as the opener. Tweets 2 through 8 each deliver one specific insight, tip, or fact with concrete examples. Tweet 9 summarizes the key takeaway. Tweet 10 is a follow CTA. Use numbers and line breaks. No filler words.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Marketing</span>
+  </div>
+  <div class="card-title">90-Day Marketing Strategy</div>
+  <div class="card-preview">Create a 90-day marketing strategy for [business name] with a total budget of [amount]. Deliverables: two to three audience personas with demographics and pain points, top three channels with rationale for each, content themes per channel, key metrics to track weekly, a week-by-week action plan for the first month, and realistic targets. Give specific tactics, not just frameworks.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Marketing</span><span class="ctag">Strategy</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Create a 90-day marketing strategy for [business name] with a total budget of [amount]. Deliverables: two to three audience personas with demographics and pain points, top three channels with rationale for each, content themes per channel, key metrics to track weekly, a week-by-week action plan for the first month, and realistic targets. Give specific tactics, not just frameworks.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Ecommerce</span>
+  </div>
+  <div class="card-title">Product Description in 3 Formats</div>
+  <div class="card-preview">Write three product descriptions for [product name]. Key features: [list features]. Target customer: [describe]. Price point: [price]. Version 1: 50 words for marketplace listings. Version 2: 150 words for a product page. Version 3: 300 words in storytelling format. All three should lead with benefits not features and make the reader feel something.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Copy</span><span class="ctag">Ecommerce</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Write three product descriptions for [product name]. Key features: [list features]. Target customer: [describe]. Price point: [price]. Version 1: 50 words for marketplace listings. Version 2: 150 words for a product page. Version 3: 300 words in storytelling format. All three should lead with benefits not features and make the reader feel something.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">SEO</span>
+  </div>
+  <div class="card-title">20 Low-Competition Blog Topics</div>
+  <div class="card-preview">I run a blog about [niche]. My target audience is [describe]. Generate 20 specific blog post ideas that answer real search queries, are specific enough to rank without massive domain authority, and can be covered thoroughly in 1500 words. For each idea include: the likely search intent, estimated competition level as easy, medium, or hard, and a one-line hook for the intro.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">SEO</span><span class="ctag">Content</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "I run a blog about [niche]. My target audience is [describe]. Generate 20 specific blog post ideas that answer real search queries, are specific enough to rank without massive domain authority, and can be covered thoroughly in 1500 words. For each idea include: the likely search intent, estimated competition level as easy, medium, or hard, and a one-line hook for the intro.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Analysis</span>
+  </div>
+  <div class="card-title">Analyze Data and Extract Insights</div>
+  <div class="card-preview">Analyze this data: [paste your data]. Tell me: 1) The three most important signals in this data, 2) What I should be concerned about, 3) What is performing better than expected, 4) The single highest-impact action I should take based on this, 5) What data I am missing that would make this analysis clearer.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Data</span><span class="ctag">Analysis</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Analyze this data: [paste your data]. Tell me: 1) The three most important signals in this data, 2) What I should be concerned about, 3) What is performing better than expected, 4) The single highest-impact action I should take based on this, 5) What data I am missing that would make this analysis clearer.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Productivity</span>
+  </div>
+  <div class="card-title">Build a Personal Productivity System</div>
+  <div class="card-preview">Design a personalized productivity system for my situation. Context: I work as [job type], I have [X hours per day] for focused work, and my biggest struggle is [problem, e.g. procrastination, context switching, overwhelm]. Deliverables: a daily schedule template, a weekly review process, a task prioritization framework, and three specific habits to build in order. Base it on proven systems but make it realistic for my situation.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Productivity</span><span class="ctag">Systems</span><span class="card-credit">PromptBlud Team</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Design a personalized productivity system for my situation. Context: I work as [job type], I have [X hours per day] for focused work, and my biggest struggle is [problem, e.g. procrastination, context switching, overwhelm]. Deliverables: a daily schedule template, a weekly review process, a task prioritization framework, and three specific habits to build in order. Base it on proven systems but make it realistic for my situation.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Sales</span>
+  </div>
+  <div class="card-title">Handle Any Sales Objection</div>
+  <div class="card-preview">I am in sales and I keep getting this objection: [describe the objection]. Write three different responses I can use depending on the situation. Response 1: empathetic and exploratory to understand the real concern. Response 2: direct and confident to reframe the objection as a non-issue. Response 3: uses social proof or a case study to dissolve the objection. Keep each under 75 words.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Sales</span><span class="ctag">Scripts</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "I am in sales and I keep getting this objection: [describe the objection]. Write three different responses I can use depending on the situation. Response 1: empathetic and exploratory to understand the real concern. Response 2: direct and confident to reframe the objection as a non-issue. Response 3: uses social proof or a case study to dissolve the objection. Keep each under 75 words.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Hiring</span>
+  </div>
+  <div class="card-title">Write a Job Description That Attracts A-Players</div>
+  <div class="card-preview">Write a job description for a [job title] role at [company type]. The ideal candidate has [key skills and experience]. Do not write a generic list of requirements. Instead write it like a pitch to someone who already has options. Include: what makes this role interesting, what the person will actually own and build, what success looks like in the first 90 days, and the team culture honestly described. No corporate jargon.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">HR</span><span class="ctag">Hiring</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Write a job description for a [job title] role at [company type]. The ideal candidate has [key skills and experience]. Do not write a generic list of requirements. Instead write it like a pitch to someone who already has options. Include: what makes this role interesting, what the person will actually own and build, what success looks like in the first 90 days, and the team culture honestly described. No corporate jargon.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Finance</span>
+  </div>
+  <div class="card-title">Personal Budget Audit</div>
+  <div class="card-preview">Act as a personal finance advisor. Review my current financial situation: monthly income is [amount], monthly expenses are [list categories and amounts], current savings rate is [percentage], and my goal is [financial goal]. Give me: 1) Three expenses to cut or reduce immediately with specific reasoning, 2) The fastest path to my stated goal given my current numbers, 3) One financial habit to build that will compound over time, 4) What I am getting wrong about my approach.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Finance</span><span class="ctag">Personal</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Act as a personal finance advisor. Review my current financial situation: monthly income is [amount], monthly expenses are [list categories and amounts], current savings rate is [percentage], and my goal is [financial goal]. Give me: 1) Three expenses to cut or reduce immediately with specific reasoning, 2) The fastest path to my stated goal given my current numbers, 3) One financial habit to build that will compound over time, 4) What I am getting wrong about my approach.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Negotiation</span>
+  </div>
+  <div class="card-title">Negotiate a Higher Salary</div>
+  <div class="card-preview">Help me negotiate a higher salary for [job title] at [company type]. My current offer is [amount]. Market rate for this role in [location] based on my research is [range]. My strongest leverage points are [list your skills and experience]. Write me: 1) An opening statement for the negotiation conversation, 2) A response if they say the budget is fixed, 3) A counter if they come back with a small increase, 4) Alternative asks if salary truly cannot move such as signing bonus or extra PTO.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Career</span><span class="ctag">Negotiation</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Help me negotiate a higher salary for [job title] at [company type]. My current offer is [amount]. Market rate for this role in [location] based on my research is [range]. My strongest leverage points are [list your skills and experience]. Write me: 1) An opening statement for the negotiation conversation, 2) A response if they say the budget is fixed, 3) A counter if they come back with a small increase, 4) Alternative asks if salary truly cannot move such as signing bonus or extra PTO.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Research</span>
+  </div>
+  <div class="card-title">Explain Any Topic Like an Expert</div>
+  <div class="card-preview">I need to understand [topic] well enough to have an intelligent conversation about it. I currently know [your current level of knowledge]. Give me: 1) The core idea in one plain-English sentence, 2) The five things an expert would consider foundational knowledge, 3) The most common misconception non-experts have, 4) One surprising or counterintuitive fact about this topic, 5) The two or three people or resources considered most authoritative in this space.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Research</span><span class="ctag">Learning</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "I need to understand [topic] well enough to have an intelligent conversation about it. I currently know [your current level of knowledge]. Give me: 1) The core idea in one plain-English sentence, 2) The five things an expert would consider foundational knowledge, 3) The most common misconception non-experts have, 4) One surprising or counterintuitive fact about this topic, 5) The two or three people or resources considered most authoritative in this space.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Email</span>
+  </div>
+  <div class="card-title">Follow-Up Email After No Response</div>
+  <div class="card-preview">Write a follow-up email to [name] at [company] who has not responded to my previous message about [topic]. Context: I sent the first email [X days] ago. I do not want to be annoying or pushy. Write three versions: Version 1 adds genuine new value they would care about. Version 2 is a short and direct check-in. Version 3 is a polite breakup email that leaves the door open. All under 100 words each.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Email</span><span class="ctag">Sales</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Write a follow-up email to [name] at [company] who has not responded to my previous message about [topic]. Context: I sent the first email [X days] ago. I do not want to be annoying or pushy. Write three versions: Version 1 adds genuine new value they would care about. Version 2 is a short and direct check-in. Version 3 is a polite breakup email that leaves the door open. All under 100 words each.")">Copy</button>
+  </div>
+</div>
+<div class="prompt-card">
+  <div class="card-top">
+    <span class="card-tool"><span class="tool-dot dot-ChatGPT"></span>ChatGPT</span>
+    <span class="card-cat">Branding</span>
+  </div>
+  <div class="card-title">Write Your Brand Story</div>
+  <div class="card-preview">Write a brand story for [company or personal brand]. Key facts: founded by [founder description], exists to solve [problem], serves [target audience], and the origin story is [brief description]. Write it in first person, under 250 words, in a conversational tone. It should cover why we started, who we are building for, what we believe, and why that matters. Avoid clichés about passion and disruption.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Branding</span><span class="ctag">Copy</span><span class="card-credit">Community</span></div>
+    <button class="copy-btn" onclick="copyPrompt(this, "Write a brand story for [company or personal brand]. Key facts: founded by [founder description], exists to solve [problem], serves [target audience], and the origin story is [brief description]. Write it in first person, under 250 words, in a conversational tone. It should cover why we started, who we are building for, what we believe, and why that matters. Avoid clich\u00e9s about passion and disruption.")">Copy</button>
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+  <aside class="cat-sidebar">
+<div class="sidebar-section">
+  <h4>By Tool</h4>
+  <a href="chatgpt-prompts.html" class="sidebar-link">ChatGPT</a>
+  <a href="claude-prompts.html" class="sidebar-link">Claude</a>
+  <a href="midjourney-prompts.html" class="sidebar-link">Midjourney</a>
+  <a href="gemini-prompts.html" class="sidebar-link">Gemini</a>
+</div>
+<div class="sidebar-section">
+  <h4>By Use Case</h4>
+  <a href="business-prompts.html" class="sidebar-link">Business</a>
+  <a href="writing-prompts.html" class="sidebar-link">Writing</a>
+  <a href="coding-prompts.html" class="sidebar-link">Coding</a>
+  <a href="study-prompts.html" class="sidebar-link">Study</a>
+</div>
+<div class="sidebar-ad">AD 300x250</div>
+<div class="sidebar-nl">
+  <h4>Weekly Drops</h4>
+  <p>New prompts every week. No spam.</p>
+  <input type="email" placeholder="your@email.com" />
+  <button>Subscribe</button>
+</div>
+  </aside>
+</div>
+<div class="newsletter-bar" id="newsletter">
+  <div class="newsletter-text">
+    <h3>Get Weekly Prompt Drops</h3>
+    <p>New prompts every week. No spam, no fluff.</p>
+  </div>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com" />
+    <button>Subscribe</button>
+  </div>
+</div>
+<div class="ad-zone">Advertisement</div>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="nav-logo" href="../index.html">Prompt<span style="color:var(--gold)">Blud</span></a>
+      <p>A community-built library of tested AI prompts. Free forever.</p>
+    </div>
+    <div class="footer-col"><h4>By Tool</h4><ul>
+      <li><a href="chatgpt-prompts.html">ChatGPT</a></li>
+      <li><a href="claude-prompts.html">Claude</a></li>
+      <li><a href="midjourney-prompts.html">Midjourney</a></li>
+      <li><a href="gemini-prompts.html">Gemini</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>By Use Case</h4><ul>
+      <li><a href="business-prompts.html">Business</a></li>
+      <li><a href="writing-prompts.html">Writing</a></li>
+      <li><a href="coding-prompts.html">Coding</a></li>
+      <li><a href="study-prompts.html">Study</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Site</h4><ul>
+      <li><a href="../submit/index.html">Submit a Prompt</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>2026 PromptBlud. All rights reserved.</span>
+    <span>Built by the community.</span>
+  </div>
+</footer>
+<script>
+function copyPrompt(btn, text) {
+  navigator.clipboard.writeText(text).then(function() {
+    var orig = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    var orig = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
